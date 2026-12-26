@@ -1,0 +1,73 @@
+#pragma once
+// Copy to include/config.h and fill it in, or run python tools/setup_config.py.
+// config.h is gitignored because it holds your credentials. Never commit it.
+
+#define WIFI_SSID     "your-network"
+#define WIFI_PASSWORD "your-password"
+
+// From developer.spotify.com/dashboard -> your app -> Settings. No client
+// secret is needed: the frame signs in with PKCE.
+#define SPOTIFY_CLIENT_ID ""
+
+// Optional. Leave empty to sign in with the QR code on first boot (needs
+// SPOTIFY_RELAY_URL), or paste one from tools/get_refresh_token.py. Spotify
+// expires it 180 days after sign-in either way.
+#define SPOTIFY_REFRESH_TOKEN ""
+
+// The relay from relay/ (see relay/README.md), with no trailing slash. Needed
+// for the QR sign-in. Empty means signing in from a PC with
+// tools/get_refresh_token.py and reflashing.
+#define SPOTIFY_RELAY_URL ""
+
+// Days before the 180-day sign-in expiry to start showing the QR code (for 20
+// seconds, at most once a day, only while a track is up). 0 turns it off.
+// Only works for a sign-in done on the frame.
+#define REAUTH_WARN_DAYS 15
+
+// Check TLS certificates against the roots in include/spotify_roots.h. Leave
+// this on: with it off, anyone on your network path could read the refresh
+// token. The cost is a reflash if Spotify changes certificate authority.
+#define TLS_VERIFY 1
+
+// NTP server for the clock, which the sign-in countdown needs.
+#define NTP_SERVER "pool.ntp.org"
+
+// Scrolling for titles and artists too long for the screen.
+#define MARQ_SPEED      20   // pixels per second, averaged over the slide
+#define MARQ_HOLD_MS  1800   // how long it sits still at each end
+
+// Backlight brightness, 0-255.
+#define BRIGHTNESS_ACTIVE 200
+
+// How long the cover stays lit after playback stops. 0 goes dark at once.
+#define IDLE_GRACE_MS (60UL * 1000UL)
+
+// Poll intervals in ms. POLL_MS_PLAYING is also the minimum for every other
+// interval.
+#define POLL_MS_PLAYING 1000
+
+// Paused, and nothing playing. Kept fast so the frame follows you during the
+// IDLE_GRACE_MS minute before it goes dark.
+#define POLL_MS_PAUSED  1000
+#define POLL_MS_IDLE    1000
+
+// Once the screen is dark. This is also the longest the frame takes to notice
+// that music has started again.
+#define POLL_MS_DARK  10000
+
+// Wait after a track change before prefetching upcoming covers, so the
+// downloads do not disturb the panel while you are looking at it.
+#define PREFETCH_DELAY_MS 20000
+
+// How long before a track ends to open the artwork connection, so the TLS
+// handshake happens while the picture is still. 0 turns it off.
+#define ART_WARM_MS 12000
+
+// How many upcoming tracks to prefetch covers for. 1 covers playing in order;
+// 2 also covers a skip. More helps little, because shuffle and autoplay change
+// the queue.
+#define PREFETCH_DEPTH 2
+
+// Decoded covers kept in PSRAM (696KB each). Use PREFETCH_DEPTH + 2: the one
+// on screen, the prefetched ones, and the previous track.
+#define ARTCACHE_SLOTS 4

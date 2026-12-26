@@ -1,0 +1,36 @@
+# Builds the firmware on every push and pull request, using the example
+# config, so a change that breaks the build shows up as a red X on GitHub.
+name: Build
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  firmware:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Cache PlatformIO
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.platformio
+            .pio/libdeps
+          key: pio-${{ runner.os }}-${{ hashFiles('platformio.ini') }}
+
+      - name: Install PlatformIO
+        run: pip install platformio
+
+      # The real config.h holds keys and is never committed. The example has
+      # blank keys, which compile fine.
+      - name: Use the example config
+        run: cp include/config.h.example include/config.h
+
+      - name: Build
+        run: pio run

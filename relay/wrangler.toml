@@ -1,0 +1,14 @@
+name = "desk-frame-auth"
+main = "src/worker.py"
+compatibility_date = "2026-10-23"
+compatibility_flags = ["python_workers"]
+
+# workers.dev gives the Worker an HTTPS address, which is all Spotify needs.
+# Must stay above [[kv_namespaces]]: in TOML, keys after a table header belong
+# to that table.
+workers_dev = true
+
+# Created with: npx wrangler kv namespace create CODES
+[[kv_namespaces]]
+binding = "CODES"
+id = "PASTE_THE_NAMESPACE_ID_HERE"

@@ -1,0 +1,29 @@
+.pio/
+.vscode/
+__pycache__/
+*.pyc
+
+# Your keys. include/config.h holds your Wi-Fi password, your Spotify client
+# ID and refresh token, and your relay URL. Matched anywhere, so a backed-up or
+# archived copy is ignored too.
+**/config.h
+
+# Cloudflare's local cache names your account, and .dev.vars would hold Worker
+# secrets.
+.wrangler/
+.dev.vars
+
+# Made by uv and pywrangler when the relay is run or deployed.
+.venv/
+.venv-workers/
+python_modules/
+node_modules/
+uv.lock
+pylock.toml
+
+# A compiled firmware image contains everything in config.h, in plain text.
+*.bin
+*.elf
+
+# Logs can record what you were listening to.
+*.log

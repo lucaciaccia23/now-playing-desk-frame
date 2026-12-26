@@ -1,0 +1,6 @@
+# Keep LF line endings in the repo and on checkout, so diffs stay clean
+# whichever system the files were edited on.
+* text=auto eol=lf
+
+*.ttf  binary
+*.jpg  binary

@@ -1,0 +1,8 @@
+[project]
+name = "desk-frame-relay"
+version = "1.0.0"
+requires-python = ">=3.12"
+
+# Provides pywrangler, Cloudflare's tool for running and deploying Python Workers.
+[dependency-groups]
+dev = ["workers-py>=1.9"]
